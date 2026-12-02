@@ -48,8 +48,8 @@ class Settings {
 	 */
 	public static function add_menu_page(): void {
 		add_options_page(
-			__( 'GEO & AI-Agent Readiness Kit', 'geo-ai-readiness-kit' ),
-			__( 'GEO & AI Readiness', 'geo-ai-readiness-kit' ),
+			__( 'GEO & AI-Agent Readiness Kit', 'geo-ai-agent-readiness-kit' ),
+			__( 'GEO & AI Readiness', 'geo-ai-agent-readiness-kit' ),
 			'manage_options',
 			self::PAGE_SLUG,
 			array( __CLASS__, 'render_page' )
@@ -66,7 +66,7 @@ class Settings {
 	 */
 	public static function add_settings_link( array $links ): array {
 		$url = admin_url( 'options-general.php?page=' . self::PAGE_SLUG );
-		array_unshift( $links, '<a href="' . esc_url( $url ) . '">' . esc_html__( 'Settings', 'geo-ai-readiness-kit' ) . '</a>' );
+		array_unshift( $links, '<a href="' . esc_url( $url ) . '">' . esc_html__( 'Settings', 'geo-ai-agent-readiness-kit' ) . '</a>' );
 		return $links;
 	}
 
@@ -84,8 +84,8 @@ class Settings {
 			return $links;
 		}
 
-		$links[] = '<a href="https://github.com/ryanhidajat" target="_blank" rel="noopener noreferrer">' . esc_html__( 'GitHub Profile', 'geo-ai-readiness-kit' ) . '</a>';
-		$links[] = '<a href="https://kertakoffie.com" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Kerta Koffie', 'geo-ai-readiness-kit' ) . '</a>';
+		$links[] = '<a href="https://github.com/ryanhidajat" target="_blank" rel="noopener noreferrer">' . esc_html__( 'GitHub Profile', 'geo-ai-agent-readiness-kit' ) . '</a>';
+		$links[] = '<a href="https://kertakoffie.com" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Kerta Koffie', 'geo-ai-agent-readiness-kit' ) . '</a>';
 
 		return $links;
 	}
@@ -189,11 +189,11 @@ class Settings {
 		if ( 'clear_cache' === $action ) {
 			LLMs_Txt::clear_cache();
 			flush_rewrite_rules();
-			add_settings_error( 'geo_ai_kit_messages', 'cache_cleared', __( 'llms.txt cache cleared and rewrite rules flushed.', 'geo-ai-readiness-kit' ), 'updated' );
+			add_settings_error( 'geo_ai_kit_messages', 'cache_cleared', __( 'llms.txt cache cleared and rewrite rules flushed.', 'geo-ai-agent-readiness-kit' ), 'updated' );
 		} elseif ( 'clear_logs' === $action ) {
 			Bot_Tracker::clear_logs();
 			$tab = 'analytics';
-			add_settings_error( 'geo_ai_kit_messages', 'logs_cleared', __( 'AI bot visit logs have been reset.', 'geo-ai-readiness-kit' ), 'updated' );
+			add_settings_error( 'geo_ai_kit_messages', 'logs_cleared', __( 'AI bot visit logs have been reset.', 'geo-ai-agent-readiness-kit' ), 'updated' );
 		}
 
 		wp_safe_redirect(
@@ -227,15 +227,15 @@ class Settings {
 		$base_url   = admin_url( 'options-general.php?page=' . self::PAGE_SLUG );
 		?>
 		<div class="wrap geo-ai-wrap">
-			<h1><?php esc_html_e( 'GEO & AI-Agent Readiness Kit', 'geo-ai-readiness-kit' ); ?> <span class="geo-ai-badge">v<?php echo esc_html( GEO_AI_KIT_VERSION ); ?></span></h1>
-			<p class="geo-ai-subtitle"><?php esc_html_e( 'Prepare your WordPress site for ChatGPT, Claude, Perplexity, and autonomous AI agents with /llms.txt, Markdown mirrors, and crawler analytics.', 'geo-ai-readiness-kit' ); ?></p>
+			<h1><?php esc_html_e( 'GEO & AI-Agent Readiness Kit', 'geo-ai-agent-readiness-kit' ); ?> <span class="geo-ai-badge">v<?php echo esc_html( GEO_AI_KIT_VERSION ); ?></span></h1>
+			<p class="geo-ai-subtitle"><?php esc_html_e( 'Prepare your WordPress site for ChatGPT, Claude, Perplexity, and autonomous AI agents with /llms.txt, Markdown mirrors, and crawler analytics.', 'geo-ai-agent-readiness-kit' ); ?></p>
 
 			<?php settings_errors( 'geo_ai_kit_messages' ); ?>
 
 			<h2 class="nav-tab-wrapper">
-				<a href="<?php echo esc_url( add_query_arg( 'tab', 'general', $base_url ) ); ?>" class="nav-tab <?php echo 'general' === $active_tab ? 'nav-tab-active' : ''; ?>"><?php esc_html_e( 'General & Endpoints', 'geo-ai-readiness-kit' ); ?></a>
-				<a href="<?php echo esc_url( add_query_arg( 'tab', 'analytics', $base_url ) ); ?>" class="nav-tab <?php echo 'analytics' === $active_tab ? 'nav-tab-active' : ''; ?>"><?php esc_html_e( 'AI Bot Analytics', 'geo-ai-readiness-kit' ); ?></a>
-				<a href="<?php echo esc_url( add_query_arg( 'tab', 'preview', $base_url ) ); ?>" class="nav-tab <?php echo 'preview' === $active_tab ? 'nav-tab-active' : ''; ?>"><?php esc_html_e( 'Live llms.txt Preview', 'geo-ai-readiness-kit' ); ?></a>
+				<a href="<?php echo esc_url( add_query_arg( 'tab', 'general', $base_url ) ); ?>" class="nav-tab <?php echo 'general' === $active_tab ? 'nav-tab-active' : ''; ?>"><?php esc_html_e( 'General & Endpoints', 'geo-ai-agent-readiness-kit' ); ?></a>
+				<a href="<?php echo esc_url( add_query_arg( 'tab', 'analytics', $base_url ) ); ?>" class="nav-tab <?php echo 'analytics' === $active_tab ? 'nav-tab-active' : ''; ?>"><?php esc_html_e( 'AI Bot Analytics', 'geo-ai-agent-readiness-kit' ); ?></a>
+				<a href="<?php echo esc_url( add_query_arg( 'tab', 'preview', $base_url ) ); ?>" class="nav-tab <?php echo 'preview' === $active_tab ? 'nav-tab-active' : ''; ?>"><?php esc_html_e( 'Live llms.txt Preview', 'geo-ai-agent-readiness-kit' ); ?></a>
 			</h2>
 
 			<?php
@@ -269,17 +269,17 @@ class Settings {
 		?>
 		<div class="geo-ai-cards">
 			<div class="geo-ai-card">
-				<h3><?php esc_html_e( 'Active AI Endpoints', 'geo-ai-readiness-kit' ); ?></h3>
+				<h3><?php esc_html_e( 'Active AI Endpoints', 'geo-ai-agent-readiness-kit' ); ?></h3>
 				<ul class="geo-ai-endpoints">
 					<li><strong>llms.txt:</strong> <a href="<?php echo esc_url( $llms_url ); ?>" target="_blank" rel="noopener"><?php echo esc_html( $llms_url ); ?></a></li>
 					<li><strong>llms-full.txt:</strong> <a href="<?php echo esc_url( $llms_full_url ); ?>" target="_blank" rel="noopener"><?php echo esc_html( $llms_full_url ); ?></a></li>
 					<li><strong>Agent Manifest:</strong> <a href="<?php echo esc_url( $manifest_url ); ?>" target="_blank" rel="noopener"><?php echo esc_html( $manifest_url ); ?></a></li>
-					<li><strong>Markdown Mirror:</strong> <code>?output_format=markdown</code> <?php esc_html_e( 'on any post/page URL', 'geo-ai-readiness-kit' ); ?></li>
+					<li><strong>Markdown Mirror:</strong> <code>?output_format=markdown</code> <?php esc_html_e( 'on any post/page URL', 'geo-ai-agent-readiness-kit' ); ?></li>
 				</ul>
 				<form method="post" style="margin-top: 12px;">
 					<?php wp_nonce_field( 'geo_ai_kit_action_clear_cache' ); ?>
 					<input type="hidden" name="geo_ai_action" value="clear_cache" />
-					<button type="submit" class="button button-secondary"><?php esc_html_e( 'Clear Cache & Flush Rewrite Rules', 'geo-ai-readiness-kit' ); ?></button>
+					<button type="submit" class="button button-secondary"><?php esc_html_e( 'Clear Cache & Flush Rewrite Rules', 'geo-ai-agent-readiness-kit' ); ?></button>
 				</form>
 			</div>
 		</div>
@@ -288,27 +288,27 @@ class Settings {
 			<?php settings_fields( 'geo_ai_kit_options_group' ); ?>
 			<table class="form-table" role="presentation">
 				<tr>
-					<th scope="row"><?php esc_html_e( 'Core Modules', 'geo-ai-readiness-kit' ); ?></th>
+					<th scope="row"><?php esc_html_e( 'Core Modules', 'geo-ai-agent-readiness-kit' ); ?></th>
 					<td>
 						<fieldset>
-							<label><input type="checkbox" name="<?php echo esc_attr( GEO_AI_KIT_OPTION_KEY ); ?>[enable_llms_txt]" value="1" <?php checked( 1, $settings['enable_llms_txt'] ); ?> /> <?php esc_html_e( 'Enable /llms.txt directory index', 'geo-ai-readiness-kit' ); ?></label><br />
-							<label><input type="checkbox" name="<?php echo esc_attr( GEO_AI_KIT_OPTION_KEY ); ?>[enable_llms_full_txt]" value="1" <?php checked( 1, $settings['enable_llms_full_txt'] ); ?> /> <?php esc_html_e( 'Enable /llms-full.txt full Markdown export', 'geo-ai-readiness-kit' ); ?></label><br />
-							<label><input type="checkbox" name="<?php echo esc_attr( GEO_AI_KIT_OPTION_KEY ); ?>[enable_markdown_mirror]" value="1" <?php checked( 1, $settings['enable_markdown_mirror'] ); ?> /> <?php esc_html_e( 'Enable Markdown mirror (?output_format=markdown)', 'geo-ai-readiness-kit' ); ?></label><br />
-							<label><input type="checkbox" name="<?php echo esc_attr( GEO_AI_KIT_OPTION_KEY ); ?>[enable_accept_header]" value="1" <?php checked( 1, $settings['enable_accept_header'] ); ?> /> <?php esc_html_e( 'Serve Markdown automatically when Accept: text/markdown header is sent', 'geo-ai-readiness-kit' ); ?></label><br />
-							<label><input type="checkbox" name="<?php echo esc_attr( GEO_AI_KIT_OPTION_KEY ); ?>[enable_discovery_tags]" value="1" <?php checked( 1, $settings['enable_discovery_tags'] ); ?> /> <?php esc_html_e( 'Emit <link rel="alternate" type="text/markdown"> & llms-txt discovery tags in <head>', 'geo-ai-readiness-kit' ); ?></label><br />
-							<label><input type="checkbox" name="<?php echo esc_attr( GEO_AI_KIT_OPTION_KEY ); ?>[enable_bot_tracker]" value="1" <?php checked( 1, $settings['enable_bot_tracker'] ); ?> /> <?php esc_html_e( 'Track AI crawler visits (GPTBot, ClaudeBot, PerplexityBot, etc.)', 'geo-ai-readiness-kit' ); ?></label>
+							<label><input type="checkbox" name="<?php echo esc_attr( GEO_AI_KIT_OPTION_KEY ); ?>[enable_llms_txt]" value="1" <?php checked( 1, $settings['enable_llms_txt'] ); ?> /> <?php esc_html_e( 'Enable /llms.txt directory index', 'geo-ai-agent-readiness-kit' ); ?></label><br />
+							<label><input type="checkbox" name="<?php echo esc_attr( GEO_AI_KIT_OPTION_KEY ); ?>[enable_llms_full_txt]" value="1" <?php checked( 1, $settings['enable_llms_full_txt'] ); ?> /> <?php esc_html_e( 'Enable /llms-full.txt full Markdown export', 'geo-ai-agent-readiness-kit' ); ?></label><br />
+							<label><input type="checkbox" name="<?php echo esc_attr( GEO_AI_KIT_OPTION_KEY ); ?>[enable_markdown_mirror]" value="1" <?php checked( 1, $settings['enable_markdown_mirror'] ); ?> /> <?php esc_html_e( 'Enable Markdown mirror (?output_format=markdown)', 'geo-ai-agent-readiness-kit' ); ?></label><br />
+							<label><input type="checkbox" name="<?php echo esc_attr( GEO_AI_KIT_OPTION_KEY ); ?>[enable_accept_header]" value="1" <?php checked( 1, $settings['enable_accept_header'] ); ?> /> <?php esc_html_e( 'Serve Markdown automatically when Accept: text/markdown header is sent', 'geo-ai-agent-readiness-kit' ); ?></label><br />
+							<label><input type="checkbox" name="<?php echo esc_attr( GEO_AI_KIT_OPTION_KEY ); ?>[enable_discovery_tags]" value="1" <?php checked( 1, $settings['enable_discovery_tags'] ); ?> /> <?php esc_html_e( 'Emit <link rel="alternate" type="text/markdown"> & llms-txt discovery tags in <head>', 'geo-ai-agent-readiness-kit' ); ?></label><br />
+							<label><input type="checkbox" name="<?php echo esc_attr( GEO_AI_KIT_OPTION_KEY ); ?>[enable_bot_tracker]" value="1" <?php checked( 1, $settings['enable_bot_tracker'] ); ?> /> <?php esc_html_e( 'Track AI crawler visits (GPTBot, ClaudeBot, PerplexityBot, etc.)', 'geo-ai-agent-readiness-kit' ); ?></label>
 						</fieldset>
 					</td>
 				</tr>
 				<tr>
-					<th scope="row"><label for="geo_ai_summary"><?php esc_html_e( 'Site Summary for AI Agents', 'geo-ai-readiness-kit' ); ?></label></th>
+					<th scope="row"><label for="geo_ai_summary"><?php esc_html_e( 'Site Summary for AI Agents', 'geo-ai-agent-readiness-kit' ); ?></label></th>
 					<td>
 						<textarea id="geo_ai_summary" name="<?php echo esc_attr( GEO_AI_KIT_OPTION_KEY ); ?>[site_ai_summary]" rows="3" class="large-text" placeholder="<?php echo esc_attr( get_bloginfo( 'description' ) ); ?>"><?php echo esc_textarea( (string) $settings['site_ai_summary'] ); ?></textarea>
-						<p class="description"><?php esc_html_e( 'Appears at the top of /llms.txt as a blockquote summary. Leave blank to use your WordPress tagline.', 'geo-ai-readiness-kit' ); ?></p>
+						<p class="description"><?php esc_html_e( 'Appears at the top of /llms.txt as a blockquote summary. Leave blank to use your WordPress tagline.', 'geo-ai-agent-readiness-kit' ); ?></p>
 					</td>
 				</tr>
 				<tr>
-					<th scope="row"><?php esc_html_e( 'Included Post Types', 'geo-ai-readiness-kit' ); ?></th>
+					<th scope="row"><?php esc_html_e( 'Included Post Types', 'geo-ai-agent-readiness-kit' ); ?></th>
 					<td>
 						<fieldset>
 							<?php foreach ( $public_post_types as $pt_slug => $pt_obj ) : ?>
@@ -321,26 +321,26 @@ class Settings {
 					</td>
 				</tr>
 				<tr>
-					<th scope="row"><?php esc_html_e( 'llms.txt Link Format', 'geo-ai-readiness-kit' ); ?></th>
+					<th scope="row"><?php esc_html_e( 'llms.txt Link Format', 'geo-ai-agent-readiness-kit' ); ?></th>
 					<td>
 						<label>
 							<input type="checkbox" name="<?php echo esc_attr( GEO_AI_KIT_OPTION_KEY ); ?>[link_to_markdown_mirror]" value="1" <?php checked( 1, $settings['link_to_markdown_mirror'] ); ?> />
-							<?php esc_html_e( 'Point /llms.txt links directly to ?output_format=markdown URLs (recommended for token efficiency)', 'geo-ai-readiness-kit' ); ?>
+							<?php esc_html_e( 'Point /llms.txt links directly to ?output_format=markdown URLs (recommended for token efficiency)', 'geo-ai-agent-readiness-kit' ); ?>
 						</label>
 					</td>
 				</tr>
 				<tr>
-					<th scope="row"><label for="max_llms_items"><?php esc_html_e( 'Max Items per Post Type', 'geo-ai-readiness-kit' ); ?></label></th>
+					<th scope="row"><label for="max_llms_items"><?php esc_html_e( 'Max Items per Post Type', 'geo-ai-agent-readiness-kit' ); ?></label></th>
 					<td>
 						<input id="max_llms_items" type="number" min="1" max="200" name="<?php echo esc_attr( GEO_AI_KIT_OPTION_KEY ); ?>[max_llms_items]" value="<?php echo esc_attr( (string) $settings['max_llms_items'] ); ?>" class="small-text" />
-						<span class="description"><?php esc_html_e( 'for /llms.txt (1–200)', 'geo-ai-readiness-kit' ); ?></span>
+						<span class="description"><?php esc_html_e( 'for /llms.txt (1–200)', 'geo-ai-agent-readiness-kit' ); ?></span>
 						&nbsp;&nbsp;
 						<input id="max_llms_full_items" type="number" min="1" max="50" name="<?php echo esc_attr( GEO_AI_KIT_OPTION_KEY ); ?>[max_llms_full_items]" value="<?php echo esc_attr( (string) $settings['max_llms_full_items'] ); ?>" class="small-text" />
-						<span class="description"><?php esc_html_e( 'total posts for /llms-full.txt (1–50)', 'geo-ai-readiness-kit' ); ?></span>
+						<span class="description"><?php esc_html_e( 'total posts for /llms-full.txt (1–50)', 'geo-ai-agent-readiness-kit' ); ?></span>
 					</td>
 				</tr>
 			</table>
-			<?php submit_button( __( 'Save Settings', 'geo-ai-readiness-kit' ) ); ?>
+			<?php submit_button( __( 'Save Settings', 'geo-ai-agent-readiness-kit' ) ); ?>
 		</form>
 		<?php
 	}
@@ -357,26 +357,26 @@ class Settings {
 		?>
 		<div class="geo-ai-kpi-grid">
 			<div class="geo-ai-kpi">
-				<span class="geo-ai-kpi-label"><?php esc_html_e( 'Total AI Bot Hits', 'geo-ai-readiness-kit' ); ?></span>
+				<span class="geo-ai-kpi-label"><?php esc_html_e( 'Total AI Bot Hits', 'geo-ai-agent-readiness-kit' ); ?></span>
 				<strong class="geo-ai-kpi-value"><?php echo esc_html( number_format_i18n( $stats['total_hits'] ) ); ?></strong>
 			</div>
 			<div class="geo-ai-kpi">
-				<span class="geo-ai-kpi-label"><?php esc_html_e( 'Markdown / llms.txt Hits', 'geo-ai-readiness-kit' ); ?></span>
+				<span class="geo-ai-kpi-label"><?php esc_html_e( 'Markdown / llms.txt Hits', 'geo-ai-agent-readiness-kit' ); ?></span>
 				<strong class="geo-ai-kpi-value"><?php echo esc_html( number_format_i18n( $stats['markdown_hits'] ) ); ?></strong>
 			</div>
 			<div class="geo-ai-kpi">
-				<span class="geo-ai-kpi-label"><?php esc_html_e( 'Unique AI Crawlers Seen', 'geo-ai-readiness-kit' ); ?></span>
+				<span class="geo-ai-kpi-label"><?php esc_html_e( 'Unique AI Crawlers Seen', 'geo-ai-agent-readiness-kit' ); ?></span>
 				<strong class="geo-ai-kpi-value"><?php echo esc_html( number_format_i18n( $stats['unique_bots'] ) ); ?></strong>
 			</div>
 		</div>
 
-		<h2><?php esc_html_e( 'Top AI Crawlers', 'geo-ai-readiness-kit' ); ?></h2>
+		<h2><?php esc_html_e( 'Top AI Crawlers', 'geo-ai-agent-readiness-kit' ); ?></h2>
 		<table class="widefat striped">
 			<thead>
 				<tr>
-					<th><?php esc_html_e( 'AI Crawler', 'geo-ai-readiness-kit' ); ?></th>
-					<th><?php esc_html_e( 'Total Hits', 'geo-ai-readiness-kit' ); ?></th>
-					<th><?php esc_html_e( 'Last Seen', 'geo-ai-readiness-kit' ); ?></th>
+					<th><?php esc_html_e( 'AI Crawler', 'geo-ai-agent-readiness-kit' ); ?></th>
+					<th><?php esc_html_e( 'Total Hits', 'geo-ai-agent-readiness-kit' ); ?></th>
+					<th><?php esc_html_e( 'Last Seen', 'geo-ai-agent-readiness-kit' ); ?></th>
 				</tr>
 			</thead>
 			<tbody>
@@ -387,7 +387,7 @@ class Settings {
 							echo esc_html(
 								sprintf(
 									/* translators: %s: URL to /llms.txt */
-									__( 'No AI crawler visits recorded yet. You can test with: curl -A "GPTBot" %s', 'geo-ai-readiness-kit' ),
+									__( 'No AI crawler visits recorded yet. You can test with: curl -A "GPTBot" %s', 'geo-ai-agent-readiness-kit' ),
 									home_url( '/llms.txt' )
 								)
 							);
@@ -406,20 +406,20 @@ class Settings {
 			</tbody>
 		</table>
 
-		<h2 style="margin-top: 24px;"><?php esc_html_e( 'Recently Crawled Paths', 'geo-ai-readiness-kit' ); ?></h2>
+		<h2 style="margin-top: 24px;"><?php esc_html_e( 'Recently Crawled Paths', 'geo-ai-agent-readiness-kit' ); ?></h2>
 		<table class="widefat striped">
 			<thead>
 				<tr>
-					<th><?php esc_html_e( 'Bot', 'geo-ai-readiness-kit' ); ?></th>
-					<th><?php esc_html_e( 'Path', 'geo-ai-readiness-kit' ); ?></th>
-					<th><?php esc_html_e( 'Format', 'geo-ai-readiness-kit' ); ?></th>
-					<th><?php esc_html_e( 'Hits', 'geo-ai-readiness-kit' ); ?></th>
-					<th><?php esc_html_e( 'Last Seen', 'geo-ai-readiness-kit' ); ?></th>
+					<th><?php esc_html_e( 'Bot', 'geo-ai-agent-readiness-kit' ); ?></th>
+					<th><?php esc_html_e( 'Path', 'geo-ai-agent-readiness-kit' ); ?></th>
+					<th><?php esc_html_e( 'Format', 'geo-ai-agent-readiness-kit' ); ?></th>
+					<th><?php esc_html_e( 'Hits', 'geo-ai-agent-readiness-kit' ); ?></th>
+					<th><?php esc_html_e( 'Last Seen', 'geo-ai-agent-readiness-kit' ); ?></th>
 				</tr>
 			</thead>
 			<tbody>
 				<?php if ( empty( $stats['recent_entries'] ) ) : ?>
-					<tr><td colspan="5"><?php esc_html_e( 'No entries yet.', 'geo-ai-readiness-kit' ); ?></td></tr>
+					<tr><td colspan="5"><?php esc_html_e( 'No entries yet.', 'geo-ai-agent-readiness-kit' ); ?></td></tr>
 				<?php else : ?>
 					<?php foreach ( $stats['recent_entries'] as $entry ) : ?>
 						<tr>
@@ -427,9 +427,9 @@ class Settings {
 							<td><code><?php echo esc_html( $entry['request_path'] ); ?></code></td>
 							<td>
 								<?php if ( ! empty( $entry['is_markdown'] ) ) : ?>
-									<span class="geo-ai-pill geo-ai-pill-md"><?php esc_html_e( 'Markdown', 'geo-ai-readiness-kit' ); ?></span>
+									<span class="geo-ai-pill geo-ai-pill-md"><?php esc_html_e( 'Markdown', 'geo-ai-agent-readiness-kit' ); ?></span>
 								<?php else : ?>
-									<span class="geo-ai-pill"><?php esc_html_e( 'HTML', 'geo-ai-readiness-kit' ); ?></span>
+									<span class="geo-ai-pill"><?php esc_html_e( 'HTML', 'geo-ai-agent-readiness-kit' ); ?></span>
 								<?php endif; ?>
 							</td>
 							<td><?php echo esc_html( number_format_i18n( (int) $entry['hit_count'] ) ); ?></td>
@@ -443,7 +443,7 @@ class Settings {
 		<form method="post" style="margin-top: 16px;">
 			<?php wp_nonce_field( 'geo_ai_kit_action_clear_logs' ); ?>
 			<input type="hidden" name="geo_ai_action" value="clear_logs" />
-			<button type="submit" class="button button-link-delete" onclick="return confirm('<?php esc_attr_e( 'Reset all AI crawler logs?', 'geo-ai-readiness-kit' ); ?>');"><?php esc_html_e( 'Reset AI Bot Logs', 'geo-ai-readiness-kit' ); ?></button>
+			<button type="submit" class="button button-link-delete" onclick="return confirm('<?php esc_attr_e( 'Reset all AI crawler logs?', 'geo-ai-agent-readiness-kit' ); ?>');"><?php esc_html_e( 'Reset AI Bot Logs', 'geo-ai-agent-readiness-kit' ); ?></button>
 		</form>
 		<?php
 	}
@@ -460,7 +460,7 @@ class Settings {
 		$preview = LLMs_Txt::generate_index_txt( $settings );
 		?>
 		<div class="geo-ai-card" style="margin-top: 16px;">
-			<h3><?php esc_html_e( 'Generated /llms.txt Output', 'geo-ai-readiness-kit' ); ?></h3>
+			<h3><?php esc_html_e( 'Generated /llms.txt Output', 'geo-ai-agent-readiness-kit' ); ?></h3>
 			<pre class="geo-ai-preview"><?php echo esc_html( $preview ); ?></pre>
 		</div>
 		<?php
