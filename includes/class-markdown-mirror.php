@@ -105,7 +105,7 @@ class Markdown_Mirror {
 		status_header( 200 );
 		header( 'Content-Type: text/markdown; charset=' . get_bloginfo( 'charset' ) );
 		header( 'X-Robots-Tag: noindex' );
-		header( 'X-GEO-AI-Kit: 1.0.0' );
+		header( 'X-GEO-AI-Kit: ' . GEO_AI_KIT_VERSION );
 		header( 'Vary: Accept' );
 
 		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped

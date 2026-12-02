@@ -172,15 +172,16 @@ class Bot_Tracker {
 		$table = self::get_table_name();
 		$now   = current_time( 'mysql' );
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 		$wpdb->query(
 			$wpdb->prepare(
-				"INSERT INTO {$table} (bot_name, user_agent, request_path, is_markdown, hit_count, last_seen)
+				'INSERT INTO %i (bot_name, user_agent, request_path, is_markdown, hit_count, last_seen)
 				 VALUES (%s, %s, %s, %d, 1, %s)
 				 ON DUPLICATE KEY UPDATE
 				 hit_count = hit_count + 1,
 				 user_agent = VALUES(user_agent),
-				 last_seen = VALUES(last_seen)",
+				 last_seen = VALUES(last_seen)',
+				$table,
 				$bot_name,
 				$user_agent,
 				$request_path,
@@ -215,31 +216,40 @@ class Bot_Tracker {
 			);
 		}
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 		$totals = $wpdb->get_row(
-			"SELECT COALESCE(SUM(hit_count), 0) AS total_hits,
-			        COALESCE(SUM(CASE WHEN is_markdown = 1 THEN hit_count ELSE 0 END), 0) AS markdown_hits,
-			        COUNT(DISTINCT bot_name) AS unique_bots
-			 FROM {$table}",
+			$wpdb->prepare(
+				'SELECT COALESCE(SUM(hit_count), 0) AS total_hits,
+				        COALESCE(SUM(CASE WHEN is_markdown = 1 THEN hit_count ELSE 0 END), 0) AS markdown_hits,
+				        COUNT(DISTINCT bot_name) AS unique_bots
+				 FROM %i',
+				$table
+			),
 			ARRAY_A
 		);
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 		$top_bots = $wpdb->get_results(
-			"SELECT bot_name, SUM(hit_count) AS hits, MAX(last_seen) AS last_seen
-			 FROM {$table}
-			 GROUP BY bot_name
-			 ORDER BY hits DESC
-			 LIMIT 15",
+			$wpdb->prepare(
+				'SELECT bot_name, SUM(hit_count) AS hits, MAX(last_seen) AS last_seen
+				 FROM %i
+				 GROUP BY bot_name
+				 ORDER BY hits DESC
+				 LIMIT 15',
+				$table
+			),
 			ARRAY_A
 		);
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 		$recent_entries = $wpdb->get_results(
-			"SELECT bot_name, request_path, is_markdown, hit_count, last_seen
-			 FROM {$table}
-			 ORDER BY last_seen DESC
-			 LIMIT 30",
+			$wpdb->prepare(
+				'SELECT bot_name, request_path, is_markdown, hit_count, last_seen
+				 FROM %i
+				 ORDER BY last_seen DESC
+				 LIMIT 30',
+				$table
+			),
 			ARRAY_A
 		);
 
@@ -262,7 +272,7 @@ class Bot_Tracker {
 	public static function clear_logs(): void {
 		global $wpdb;
 		$table = self::get_table_name();
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-		$wpdb->query( "TRUNCATE TABLE {$table}" );
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		$wpdb->query( $wpdb->prepare( 'TRUNCATE TABLE %i', $table ) );
 	}
 }

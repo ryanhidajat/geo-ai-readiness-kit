@@ -41,7 +41,7 @@ Make your WordPress site **AI-ready** for **ChatGPT, Claude, Perplexity, Gemini*
 ### Option 2: Manual / Git Clone
 ```bash
 cd wp-content/plugins
-git clone https://github.com/<your-username>/geo-ai-readiness-kit.git
+git clone https://github.com/ryanhidajat/geo-ai-readiness-kit.git
 ```
 Then activate **GEO & AI-Agent Readiness Kit** from **Plugins** or via WP-CLI:
 ```bash
@@ -100,6 +100,14 @@ geo-ai-readiness-kit/
 - [ ] Custom `robots.txt` AI crawler policy rules (Allow / Disallow per bot)
 - [ ] CSV / Webhook export for AI Bot Analytics (Notion, Slack, Telegram)
 - [ ] WordPress Abilities API & MCP Adapter integration
+
+---
+
+## Author & Links
+
+- **GitHub Profile:** [github.com/ryanhidajat](https://github.com/ryanhidajat)
+- **Website:** [kertakoffie.com](https://kertakoffie.com)
+- **Repository:** [ryanhidajat/geo-ai-readiness-kit](https://github.com/ryanhidajat/geo-ai-readiness-kit)
 
 ---
 

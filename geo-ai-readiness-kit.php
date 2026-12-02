@@ -1,12 +1,13 @@
 <?php
 /**
  * Plugin Name:       GEO & AI-Agent Readiness Kit
- * Plugin URI:        https://github.com/dewitech/geo-ai-readiness-kit
+ * Plugin URI:        https://github.com/ryanhidajat/geo-ai-readiness-kit
  * Description:       Make your WordPress site AI-ready for ChatGPT, Claude, Perplexity, and autonomous agents. Auto-generates /llms.txt & /llms-full.txt, serves clean Markdown mirrors (?output_format=markdown & Accept header negotiation), and tracks AI crawler visits.
  * Version:           1.0.0
  * Requires at least: 6.4
  * Requires PHP:      7.4
  * Author:            Dewitech
+ * Author URI:        https://kertakoffie.com
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       geo-ai-readiness-kit

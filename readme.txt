@@ -21,11 +21,27 @@ Features:
 * Lightweight AI Bot Tracker logging visits from GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended, Applebot-Extended, and more — no cookies or external scripts.
 * Public REST API manifest at `/wp-json/geo-ai/v1/manifest`.
 
+= Links & Credits =
+* Source Code & Issues: [GitHub Repository](https://github.com/ryanhidajat/geo-ai-readiness-kit)
+* Developer Profile: [Ryan Hidajat on GitHub](https://github.com/ryanhidajat)
+* Website: [Kerta Koffie](https://kertakoffie.com)
+
 == Installation ==
 
 1. Upload the `geo-ai-readiness-kit` folder to `/wp-content/plugins/` or install via the `.zip` file in Plugins > Add New.
 2. Activate the plugin through the Plugins screen.
 3. Configure endpoints and view AI bot analytics under Settings > GEO & AI Readiness.
+
+== Frequently Asked Questions ==
+
+= Does this plugin send any data to external servers? =
+No. All `/llms.txt` generation, Markdown conversion, and AI bot tracking run 100% locally on your WordPress database with zero external scripts, cookies, or telemetry.
+
+= Will `/llms.txt` or `?output_format=markdown` cause duplicate content issues in Google Search? =
+No. Both `/llms.txt`, `/llms-full.txt`, and Markdown mirror responses send an `X-Robots-Tag: noindex` HTTP header so traditional search engines index your canonical HTML pages.
+
+= Does it clean up its database table when uninstalled? =
+Yes. Uninstalling the plugin removes all options, transients, and the custom `geo_ai_bot_logs` table cleanly.
 
 == Changelog ==
 

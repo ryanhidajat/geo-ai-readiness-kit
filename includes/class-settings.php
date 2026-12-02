@@ -36,6 +36,7 @@ class Settings {
 		add_action( 'admin_init', array( __CLASS__, 'handle_actions' ) );
 		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'enqueue_assets' ) );
 		add_filter( 'plugin_action_links_' . plugin_basename( GEO_AI_KIT_FILE ), array( __CLASS__, 'add_settings_link' ) );
+		add_filter( 'plugin_row_meta', array( __CLASS__, 'add_plugin_row_meta' ), 10, 2 );
 	}
 
 	/**
@@ -66,6 +67,26 @@ class Settings {
 	public static function add_settings_link( array $links ): array {
 		$url = admin_url( 'options-general.php?page=' . self::PAGE_SLUG );
 		array_unshift( $links, '<a href="' . esc_url( $url ) . '">' . esc_html__( 'Settings', 'geo-ai-readiness-kit' ) . '</a>' );
+		return $links;
+	}
+
+	/**
+	 * Adds GitHub and author website links to the plugin row meta on the Plugins screen.
+	 *
+	 * @since 1.0.0
+	 *
+	 * @param array<int, string> $links Existing plugin meta links.
+	 * @param string             $file  Plugin basename file path.
+	 * @return array<int, string> Updated meta links.
+	 */
+	public static function add_plugin_row_meta( array $links, string $file ): array {
+		if ( plugin_basename( GEO_AI_KIT_FILE ) !== $file ) {
+			return $links;
+		}
+
+		$links[] = '<a href="https://github.com/ryanhidajat" target="_blank" rel="noopener noreferrer">' . esc_html__( 'GitHub Profile', 'geo-ai-readiness-kit' ) . '</a>';
+		$links[] = '<a href="https://kertakoffie.com" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Kerta Koffie', 'geo-ai-readiness-kit' ) . '</a>';
+
 		return $links;
 	}
 
@@ -360,7 +381,19 @@ class Settings {
 			</thead>
 			<tbody>
 				<?php if ( empty( $stats['top_bots'] ) ) : ?>
-					<tr><td colspan="3"><?php esc_html_e( 'No AI crawler visits recorded yet. You can test with: curl -A "GPTBot" ' . home_url( '/llms.txt' ), 'geo-ai-readiness-kit' ); ?></td></tr>
+					<tr>
+						<td colspan="3">
+							<?php
+							echo esc_html(
+								sprintf(
+									/* translators: %s: URL to /llms.txt */
+									__( 'No AI crawler visits recorded yet. You can test with: curl -A "GPTBot" %s', 'geo-ai-readiness-kit' ),
+									home_url( '/llms.txt' )
+								)
+							);
+							?>
+						</td>
+					</tr>
 				<?php else : ?>
 					<?php foreach ( $stats['top_bots'] as $row ) : ?>
 						<tr>
@@ -392,7 +425,13 @@ class Settings {
 						<tr>
 							<td><?php echo esc_html( $entry['bot_name'] ); ?></td>
 							<td><code><?php echo esc_html( $entry['request_path'] ); ?></code></td>
-							<td><?php echo ! empty( $entry['is_markdown'] ) ? '<span class="geo-ai-pill geo-ai-pill-md">Markdown</span>' : '<span class="geo-ai-pill">HTML</span>'; ?></td>
+							<td>
+								<?php if ( ! empty( $entry['is_markdown'] ) ) : ?>
+									<span class="geo-ai-pill geo-ai-pill-md"><?php esc_html_e( 'Markdown', 'geo-ai-readiness-kit' ); ?></span>
+								<?php else : ?>
+									<span class="geo-ai-pill"><?php esc_html_e( 'HTML', 'geo-ai-readiness-kit' ); ?></span>
+								<?php endif; ?>
+							</td>
 							<td><?php echo esc_html( number_format_i18n( (int) $entry['hit_count'] ) ); ?></td>
 							<td><?php echo esc_html( $entry['last_seen'] ); ?></td>
 						</tr>
